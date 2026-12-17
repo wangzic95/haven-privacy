@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Haven 隐私政策</title>
+<style>
+  :root{
+    --paper:#f7f5f0; --card:#ffffff; --ink:#1c2438; --ink-2:#3d475c;
+    --ink-3:#6b7385; --line:#e4e0d6; --accent:#b08452; --navy:#16233f;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink-2);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.8; -webkit-font-smoothing:antialiased;
+  }
+  .bar{height:5px;background:linear-gradient(90deg,#6fd6c0,#7c9ae0 55%,#b98ad6)}
+  .wrap{max-width:760px;margin:0 auto;padding:56px 24px 80px}
+  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:38px;font-weight:500;color:var(--ink);margin:14px 0 6px}
+  .updated{color:var(--ink-3);font-size:13px;margin-bottom:28px}
+  .lead{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+        border-radius:8px;padding:18px 22px;color:var(--ink-2);margin-bottom:34px}
+  section{margin:0 0 30px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;font-weight:600;color:var(--ink);
+     margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  p{margin:0 0 12px}
+  ul{margin:0 0 12px;padding-left:22px}
+  li{margin-bottom:6px}
+  strong{color:var(--ink)}
+  code{background:#eef0f4;color:#374151;border-radius:4px;padding:1px 6px;font-size:13px;
+       font-family:"SFMono-Regular",Consolas,monospace}
+  .table-wrap{overflow-x:auto;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--card);
+        border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--navy);color:#f6efe0;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);
+         color:var(--ink-3);font-size:12px;text-align:center}
+  @media (max-width:600px){
+    .wrap{padding:36px 16px 60px} h1{font-size:30px} body{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<div class="wrap">
+
+  <div class="eyebrow">Haven · Privacy</div>
+  <h1>隐私政策</h1>
+  <div class="updated">最后更新：2026 年 12 月 17 日</div>
+
+  <div class="lead">
+    Haven 是一款浏览器新标签页扩展，用于把 Markdown 笔记、书签、待办、日程与天气整合到同一页面。本政策说明扩展如何处理你的数据。
+  </div>
+
+  <section>
+    <h2>1. 数据收集</h2>
+    <p>Haven <strong>不收集任何个人身份信息</strong>，不含广告、统计或第三方追踪 SDK。</p>
+    <p>扩展运行过程中涉及以下数据：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>数据</th><th>来源</th><th>用途</th><th>是否离开本机</th></tr></thead>
+        <tbody>
+          <tr><td>笔记、文件夹、待办、日程、设置偏好、壁纸</td><td>用户在扩展内创建</td><td>渲染新标签页内容</td><td>仅当用户主动开启 Gitee 同步时</td></tr>
+          <tr><td>浏览器书签</td><td>浏览器原生书签 API</td><td>在新标签页展示与管理书签</td><td>否</td></tr>
+          <tr><td>搜索引擎配置</td><td>用户自定义</td><td>搜索框跳转</td><td>否</td></tr>
+          <tr><td>Gitee 仓库地址、分支、私人令牌</td><td>用户手动填写</td><td>调用 Gitee API 同步数据</td><td>仅发送至 api.gitee.com</td></tr>
+          <tr><td>大致地理位置与天气</td><td>天气服务基于 IP 推断</td><td>显示天气与节假日</td><td>发送至天气服务提供方</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 本地存储</h2>
+    <p>默认情况下，所有笔记、设置与偏好都保存在你浏览器的本地存储（<code>chrome.storage.local</code>）中，不上传到任何服务器。卸载扩展将清除这些数据。</p>
+  </section>
+
+  <section>
+    <h2>3. Gitee 同步（可选功能）</h2>
+    <p>只有当你主动在设置页填写 Gitee 仓库地址、分支与私人令牌时，同步功能才会启用。</p>
+    <ul>
+      <li>数据会写入<strong>你自己的</strong> Gitee 私有仓库，文件包括笔记 <code>.md</code>、设置、文件夹、待办、日程、回收站与壁纸。</li>
+      <li>令牌仅用于向 Gitee API 鉴权，保存在本机，不会发送给除 Gitee 以外的任何服务。</li>
+      <li>你可随时清除令牌或切换为「不同步」，此后不再发生任何同步请求。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. 第三方服务</h2>
+    <p>扩展向以下服务发起请求，仅用于天气与节假日显示：</p>
+    <ul>
+      <li><code>timor.tech</code>（节假日）</li>
+      <li><code>open-meteo.com</code>（天气）</li>
+      <li><code>ipwho.is</code> / <code>geojs.io</code> / <code>bigdatacloud.net</code>（IP 地理位置推断）</li>
+    </ul>
+    <p>这些请求不包含你的笔记内容、书签或身份信息。服务方可能按其自身政策处理请求日志。</p>
+  </section>
+
+  <section>
+    <h2>5. 权限说明</h2>
+    <ul>
+      <li><code>storage</code> / <code>unlimitedStorage</code>：本地保存笔记与设置。</li>
+      <li><code>bookmarks</code>：读取与管理浏览器书签。</li>
+      <li><code>tabs</code>：打开书签时导航页面。</li>
+      <li><code>favicon</code>：显示书签网站图标。</li>
+      <li><code>https://gitee.com/*</code>（可选）：同步时访问用户私有仓库。</li>
+      <li>天气类主机权限：获取天气与节假日数据。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. 数据安全</h2>
+    <p>扩展不包含任何远程代码，所有代码随包发布。数据传输到你配置的 Gitee 仓库时使用 HTTPS。请妥善保管你的 Gitee 私人令牌，不要在公共设备上启用同步。</p>
+  </section>
+
+  <section>
+    <h2>7. 你的选择</h2>
+    <ul>
+      <li>不使用同步：数据完全留在本机。</li>
+      <li>使用同步：数据进入你自己的私有仓库，你拥有完全控制权。</li>
+      <li>删除数据：可在扩展内清空，或卸载扩展。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. 政策更新</h2>
+    <p>本政策如有更新，会在新版本中修订并更新上方日期。</p>
+  </section>
+
+  <section>
+    <h2>9. 联系方式</h2>
+    <p>如有隐私相关问题，请通过项目仓库的 issue 页面联系维护者。</p>
+  </section>
+
+  <footer>Haven · 新标签页 · 书签笔记</footer>
+
+</div>
+</body>
+</html>
